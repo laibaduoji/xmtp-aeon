@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "start": "tsx index.ts",
     "start1": "tsx --inspect index.ts",
+    "revoke": "tsx scripts/revokeInstallations.ts",
     "typecheck": "tsc",
     "updateVersion": "node ./utils//updatePackageVersion.js"
   },
