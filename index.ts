@@ -2,6 +2,8 @@ import { Agent, getTestUrl } from "@xmtp/agent-sdk";
 
 import { loadEnvFile } from "./utils/general";
 
+import { getOrCreateChatId, getStreamChatResponse } from "./utils/chatUtils";
+
 loadEnvFile();
 
 const agent = await Agent.createFromEnv({
@@ -12,18 +14,21 @@ agent.on("text", async (ctx) => {
   if (ctx.isDm()) {
     const messageContent = ctx.message.content;
     const senderAddress = await ctx.getSenderAddress();
-    console.log(`Received message: ${messageContent} by ${senderAddress}`);
-    await ctx.sendText("gm");
-  }
-});
+    const chatId = await getOrCreateChatId({
+      WalletAddress: senderAddress,
+    });
 
-agent.on("text", async (ctx) => {
-  if (ctx.isGroup() && ctx.message.content.includes("@gm")) {
-    const senderAddress = await ctx.getSenderAddress();
+    const response = await getStreamChatResponse({
+      message: messageContent,
+      WalletAddress: senderAddress,
+    });
+
+    console.log(response);
+
     console.log(
-      `Received message in group: ${ctx.message.content} by ${senderAddress}`
+      `Received message: ${messageContent} by ${senderAddress} and ChatId ${chatId}`
     );
-    await ctx.sendText("gm");
+    await ctx.sendText(response);
   }
 });
 
