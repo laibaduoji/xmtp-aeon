@@ -20,7 +20,7 @@ export async function getStreamChatResponse({ message, WalletAddress }) {
       message: encodeURIComponent(message),
     });
   } catch {
-    console.log("errro");
+    console.error("error");
     // return "Request failed, please try again later.";
     return "";
   }
