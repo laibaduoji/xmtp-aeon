@@ -1,0 +1,24 @@
+
+
+# 运行 lint 检查
+echo "Running lint checks..."
+npm run lint
+if [ $? -ne 0 ]; then
+  echo "Lint errors detected, but allowing commit."
+  exit 1  # 修改为 0，允许提交
+fi
+
+
+# 更新package.json version版本;
+echo "Running update package.json version ..."
+npm run updateVersion
+
+# 格式化
+echo "Running code formatting..."
+npm run format
+
+# 提交格式化后的内容
+git add -u
+
+# 退出程序
+exit 0
